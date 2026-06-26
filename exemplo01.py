@@ -346,13 +346,29 @@ try:
     plt.xticks(rotation=45, ha='right')  # Rotaciona o texto eixo X
     plt.title('Outliers Superiores')
 
-    # POSIÇÃO 4 - OUTLIERS INFERIORES OU MENORES ROUBOS
+    # POSIÇÃO 4 - HISTOGRAMA
     plt.subplot(2, 2, 4)
     plt.hist(array_roubo_veiculo, bins=100) #hist -> histograma // bins -> qntd de intervalos 
-    plt.axvline(media_roubo_veiculo, color='red',linewidth=1)
-    plt.axvline(mediana_roubo_veiculo, color='green',linewidth=1)
+#    plt.axvline(media_roubo_veiculo, color='red',linewidth=1)
+#    plt.axvline(mediana_roubo_veiculo, color='green',linewidth=1)
+
+    # Cria o nome ao lado da linha de Média e Mediana
     plt.text(media_roubo_veiculo, plt.gca().get_ylim()[1] * 0.6, ' Média', color='red', va='top', ha='left')
     plt.text(mediana_roubo_veiculo, plt.gca().get_ylim()[1] * 0.9, ' Mediana', color='green', va='top', ha='left')
+
+    contagens, limites = np.histogram(array_roubo_veiculo, bins=100)
+    print('\nFaixas do Histograma')
+    print('------------------------------------')
+    for i in range(len(contagens)): # len(contagens): Descobre o tamanho (qntd de itens) de contagens
+        #colocar verificação, se for maior que zero ele imprime o que tem abaixo (não imprime o que tem zero)
+        if contagens[i] > 0:
+            print(
+            f'Faixa {i+1}: '
+            f'{limites[i]:.0f} até {limites[i+1]} 'f'=> {contagens[i]} Municípios' 
+        #.0f manter zero casas decimais e arredondar o valor
+            
+        )
+
 
     # Cria a linha e define o texto que aparecerá na legenda
     plt.axvline(media_roubo_veiculo, color='red', linewidth=1, label=f'Média: {media_roubo_veiculo:.2f}')
@@ -368,3 +384,9 @@ try:
 
 except Exception as e:
     print(f'Erro ao plotar o gráfico: {e}')
+
+# python -m venv venv
+# source ./venv/Script/activate
+# pip install pandas numpy matplotlib
+    
+    
